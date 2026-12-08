@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotshotz – hero z urządzeniami (podgląd)</title>
+<!-- Parabolica z Adobe Fonts, web project "Hotshotz Parabolica" (nys2sdq) -->
+<link rel="stylesheet" href="https://use.typekit.net/nys2sdq.css">
+<style>
+:root{--lime:#E8FF47;--ink:#111}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:"parabolica-text",sans-serif}
+a{color:var(--ink)}a:hover{color:#444}
+.scr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.screen{position:relative;overflow:hidden;background:#0e0e0f}
+
+header{background:var(--lime);height:114px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+header .logo img{height:56px;width:auto;display:block}
+nav{display:flex;align-items:center;gap:40px}
+nav a{font-weight:800;font-size:15px;letter-spacing:.02em;text-decoration:none}
+nav .lang{margin-left:32px}
+.burger{width:60px;height:60px;border-radius:50%;border:2px solid var(--ink);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+.hero{padding:56px 24px 72px;display:flex;flex-direction:column;align-items:center;gap:28px}
+h1{margin:0;font-family:"parabolica",sans-serif;font-weight:700;font-size:56px;line-height:1.15;text-align:center}
+.cta{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 34px;border:2px solid var(--ink);font-weight:700;font-size:16px;letter-spacing:.04em;text-decoration:none}
+
+/* Desktop: urządzenia */
+.stage-wrap{width:100%;overflow:hidden;display:flex;justify-content:center;margin-top:28px}
+.stage{position:relative;width:1240px;height:560px;flex-shrink:0}
+.mac{position:absolute;left:230px;top:0;width:780px}
+.mac .lid{background:#0e0e0f;border-radius:22px 22px 14px 14px;padding:20px 20px 26px;box-shadow:0 0 0 2px #2a2a2c inset,0 30px 60px rgba(0,0,0,.18)}
+.mac .screen{width:740px;height:462px;border-radius:6px}
+.mac .base{width:820px;margin-left:-20px;height:12px;border-radius:0 0 10px 10px;background:linear-gradient(#cfd0d4,#9c9ea3)}
+.phone{position:absolute;left:110px;top:142px;width:204px;height:416px;padding:9px;border-radius:40px;background:#0e0e0f;box-shadow:0 0 0 2px #2f2f31 inset,0 28px 50px rgba(0,0,0,.25)}
+.phone .screen{width:100%;height:100%;border-radius:31px}
+.phone .notch{position:absolute;top:10px;left:50%;margin-left:-36px;width:72px;height:22px;border-radius:12px;background:#000}
+.pad{position:absolute;left:800px;top:236px;width:430px;height:318px;padding:15px;border-radius:26px;background:#0e0e0f;box-shadow:0 0 0 2px #2f2f31 inset,0 28px 50px rgba(0,0,0,.22)}
+.pad .screen{width:100%;height:100%;border-radius:12px}
+
+/* Mobile */
+@media (max-width:760px){
+  header{height:72px;padding:0 20px}
+  header .logo img{height:34px}
+  nav{gap:16px}
+  nav .main{display:none}
+  nav .lang{margin-left:0;font-size:14px;padding:12px 4px}
+  .burger{width:46px;height:46px}
+  .hero{padding:40px 20px 48px;gap:20px}
+  h1{font-size:34px}
+  h1 .br{display:block}
+  .cta{height:48px;padding:0 28px;font-size:15px}
+  .stage-wrap{margin-top:8px}
+  .stage{width:350px;height:350px}
+  .mac{left:20px;width:310px}
+  .mac .lid{border-radius:13px 13px 8px 8px;padding:9px 9px 13px;box-shadow:0 0 0 1.5px #2a2a2c inset,0 18px 36px rgba(0,0,0,.16)}
+  .mac .screen{width:292px;height:182px;border-radius:4px}
+  .mac .base{width:326px;margin-left:-8px;height:7px;border-radius:0 0 6px 6px}
+  .phone{left:0;top:120px;width:110px;height:226px;padding:6px;border-radius:25px}
+  .phone .screen{border-radius:19px}
+  .phone .notch{top:7px;margin-left:-20px;width:40px;height:12px;border-radius:7px}
+  .pad{left:160px;top:190px;width:190px;height:142px;padding:8px;border-radius:15px}
+  .pad .screen{border-radius:8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#" aria-label="Hotshotz – strona główna"><img src="https://hotshotz.pl/wp-content/uploads/2024/02/H-logo-sygnet-800px-mniejszy.png" alt="Hotshotz"></a>
+  <nav aria-label="Menu główne">
+    <a class="main" href="#">OFERTA</a>
+    <a class="main" href="#">REALIZACJE</a>
+    <a class="main" href="#">KLIENCI O NAS</a>
+    <a class="main" href="#">KONTAKT</a>
+    <a class="lang" href="#">EN</a>
+    <button class="burger" type="button" aria-label="Otwórz menu">
+      <svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 2h20M2 9h20M2 16h20" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Jedna produkcja –<span class="br"></span> wiele możliwości.</h1>
+  <a class="cta" href="#">POROZMAWIAJMY</a>
+
+  <div class="stage-wrap">
+    <div class="stage">
+      <div class="mac">
+        <div class="lid"><div class="screen"><video class="scr" muted loop playsinline autoplay preload="auto" aria-label="Film Hotshotz na ekranie MacBooka"></video></div></div>
+        <div class="base"></div>
+      </div>
+      <div class="phone">
+        <div class="screen"><video class="scr" muted loop playsinline autoplay preload="auto" aria-label="Film Hotshotz na ekranie iPhone’a"></video><div class="notch"></div></div>
+      </div>
+      <div class="pad">
+        <div class="screen"><video class="scr" muted loop playsinline autoplay preload="auto" aria-label="Film Hotshotz na ekranie iPada"></video></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+  const src = 'https://hotshotz.pl/wp-content/uploads/2024/08/1087_startowe-5.mp4#t=10';
+  document.querySelectorAll('video').forEach(v => {
+    v.src = src;
+    v.muted = true;
+    v.addEventListener('loadedmetadata', () => { try { v.currentTime = 10; } catch (e) {} }, { once: true });
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
