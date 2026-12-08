@@ -45,14 +45,13 @@ h1 span{white-space:nowrap}
 
 /* Menu rozwijane z hamburgera */
 header{position:relative;z-index:20}
-.menu{position:absolute;left:0;right:0;top:100%;background:var(--lime);padding:8px 48px 32px;display:flex;flex-direction:column;border-top:var(--line) solid var(--ink);box-shadow:0 18px 30px rgba(0,0,0,.12);z-index:-1;transform:translateY(-104%);opacity:0;visibility:hidden;transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .18s ease,visibility 0s linear .26s}
+.menu{position:absolute;left:0;right:0;top:114px;background:var(--lime);padding:8px 48px 32px;display:flex;flex-direction:column;border-top:var(--line) solid var(--ink);box-shadow:0 18px 30px rgba(0,0,0,.12);z-index:19;-webkit-transform:translateY(-104%);transform:translateY(-104%);will-change:transform;opacity:0;visibility:hidden;transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .18s ease,visibility 0s linear .26s}
 .menu.open{transform:none;opacity:1;visibility:visible;transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .14s ease,visibility 0s}
 .menu a{opacity:0;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease}
 .menu.open a{opacity:1;transform:none}
 .menu.open a:nth-child(2){transition-delay:.04s}.menu.open a:nth-child(3){transition-delay:.08s}.menu.open a:nth-child(4){transition-delay:.12s}
 @media (prefers-reduced-motion:reduce){.menu,.menu a{transition:none!important}}
-header>.logo,header>nav{position:relative;z-index:1}
-header::before{content:"";position:absolute;inset:0;background:var(--lime);z-index:0}
+.stage-wrap{position:relative;z-index:0;isolation:isolate}
 .menu a{font-weight:700;font-size:20px;line-height:1.1;letter-spacing:.1em;text-decoration:none;padding:18px 0;border-bottom:1px solid rgba(17,17,17,.2)}
 .menu a:last-child{border-bottom:0}
 .burger .x{display:none}
@@ -68,7 +67,7 @@ header::before{content:"";position:absolute;inset:0;background:var(--lime);z-ind
   nav .lang{margin-left:0;font-size:14px;padding:12px 4px}
   .burger{width:46px;height:46px}
   .burger svg.lines{width:20px;height:15px}
-  .menu{padding:4px 20px 24px}
+  .menu{top:72px;padding:4px 20px 24px}
   .menu a{font-size:17px;padding:17px 0}
   .hero{padding:36px 20px 44px;gap:26px}
   h1{font-size:38px;line-height:1.04}
@@ -105,13 +104,13 @@ header::before{content:"";position:absolute;inset:0;background:var(--lime);z-ind
       <svg class="x" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 3.5l13 13M16.5 3.5l-13 13" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>
     </button>
   </nav>
-  <div class="menu" id="menu">
-    <a href="#">OFERTA</a>
-    <a href="#">REALIZACJE</a>
-    <a href="#">KLIENCI O NAS</a>
-    <a href="#">KONTAKT</a>
-  </div>
 </header>
+<div class="menu" id="menu">
+  <a href="#">OFERTA</a>
+  <a href="#">REALIZACJE</a>
+  <a href="#">KLIENCI O NAS</a>
+  <a href="#">KONTAKT</a>
+</div>
 
 <section class="hero">
   <h1><span>Jedna produkcja.</span> <span>Wiele możliwości.</span> <span>Hotshotz.</span></h1>
