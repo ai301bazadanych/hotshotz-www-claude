@@ -18,12 +18,12 @@ a{color:var(--ink)}a:hover{color:#444}
 header{background:var(--lime);height:114px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;gap:32px}
 header .logo img{height:56px;width:auto;display:block}
 nav{display:flex;align-items:center;gap:40px}
-nav a{font-weight:800;font-size:15px;letter-spacing:.02em;text-decoration:none}
+nav a{font-weight:400;font-size:15px;letter-spacing:.02em;text-decoration:none}
 nav .lang{margin-left:32px}
 .burger{width:60px;height:60px;border-radius:50%;border:2px solid var(--ink);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
 
 .hero{padding:56px 24px 72px;display:flex;flex-direction:column;align-items:center;gap:28px}
-h1{margin:0;font-family:"parabolica",sans-serif;font-weight:700;font-size:56px;line-height:1.15;text-align:center}
+h1{margin:0;font-family:"parabolica",sans-serif;font-weight:700;font-variant-caps:small-caps;font-size:56px;line-height:1.15;text-align:center}
 .cta{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 38px;border:2px solid var(--ink);background:var(--yellow);border-radius:18px;font-weight:700;font-size:16px;letter-spacing:.04em;text-decoration:none;margin-top:8px;transition:transform .15s}
 @supports (corner-shape:squircle){.cta{corner-shape:squircle;border-radius:28px}}
 .cta:hover{color:var(--ink);transform:translateY(-1px)}
@@ -46,7 +46,7 @@ h1{margin:0;font-family:"parabolica",sans-serif;font-weight:700;font-size:56px;l
 header{position:relative;z-index:20}
 .menu{position:absolute;left:0;right:0;top:100%;background:var(--lime);padding:8px 48px 32px;display:none;flex-direction:column;border-top:2px solid var(--ink);box-shadow:0 18px 30px rgba(0,0,0,.12)}
 .menu.open{display:flex}
-.menu a{font-weight:800;font-size:28px;line-height:1.1;letter-spacing:.01em;text-decoration:none;padding:16px 0;border-bottom:1px solid rgba(17,17,17,.2)}
+.menu a{font-weight:400;font-size:28px;line-height:1.1;letter-spacing:.01em;text-decoration:none;padding:16px 0;border-bottom:1px solid rgba(17,17,17,.2)}
 .menu a:last-child{border-bottom:0}
 .burger .x{display:none}
 .burger[aria-expanded="true"] .lines{display:none}
