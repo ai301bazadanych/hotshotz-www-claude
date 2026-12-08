@@ -87,14 +87,14 @@ h1{margin:0;font-family:"parabolica",sans-serif;font-weight:700;font-size:56px;l
   <div class="stage-wrap">
     <div class="stage">
       <div class="mac">
-        <div class="lid"><div class="screen"><video class="scr" muted loop playsinline autoplay preload="auto" aria-label="Film Hotshotz na ekranie MacBooka"></video></div></div>
+        <div class="lid"><div class="screen"><video class="scr" muted loop playsinline preload="auto" aria-label="Film Hotshotz na ekranie MacBooka"></video></div></div>
         <div class="base"></div>
       </div>
       <div class="phone">
-        <div class="screen"><video class="scr" muted loop playsinline autoplay preload="auto" aria-label="Film Hotshotz na ekranie iPhone’a"></video><div class="notch"></div></div>
+        <div class="screen"><video class="scr" muted loop playsinline preload="auto" aria-label="Film Hotshotz na ekranie iPhone’a"></video><div class="notch"></div></div>
       </div>
       <div class="pad">
-        <div class="screen"><video class="scr" muted loop playsinline autoplay preload="auto" aria-label="Film Hotshotz na ekranie iPada"></video></div>
+        <div class="screen"><video class="scr" muted loop playsinline preload="auto" aria-label="Film Hotshotz na ekranie iPada"></video></div>
       </div>
     </div>
   </div>
@@ -102,12 +102,16 @@ h1{margin:0;font-family:"parabolica",sans-serif;font-weight:700;font-size:56px;l
 
 <script>
 {
-  const src = 'https://hotshotz.pl/wp-content/uploads/2024/08/1087_startowe-5.mp4#t=10';
-  document.querySelectorAll('video').forEach(v => {
-    v.src = src;
+  // Jeden 11-sekundowy film, każde urządzenie startuje w innym miejscu (MacBook, iPhone, iPad)
+  const src = 'https://hotshotz.pl/wp-content/uploads/2024/08/1087_startowe-5.mp4';
+  const offsets = [0, 3.6, 7.2];
+  document.querySelectorAll('video').forEach((v, i) => {
     v.muted = true;
-    v.addEventListener('loadedmetadata', () => { try { v.currentTime = 10; } catch (e) {} }, { once: true });
-    const p = v.play(); if (p && p.catch) p.catch(() => {});
+    v.addEventListener('loadedmetadata', () => {
+      try { v.currentTime = offsets[i] % (v.duration || 11); } catch (e) {}
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+    }, { once: true });
+    v.src = src;
   });
 }
 </script>
