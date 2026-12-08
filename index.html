@@ -8,7 +8,7 @@
 <!-- Parabolica z Adobe Fonts, web project "Hotshotz Parabolica" (nys2sdq) -->
 <link rel="stylesheet" href="https://use.typekit.net/nys2sdq.css">
 <style>
-:root{--lime:#E8FF47;--ink:#111}
+:root{--lime:#E8FF47;--yellow:#E3FF04;--ink:#111}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font-family:"parabolica-text",sans-serif}
 a{color:var(--ink)}a:hover{color:#444}
@@ -24,7 +24,9 @@ nav .lang{margin-left:32px}
 
 .hero{padding:56px 24px 72px;display:flex;flex-direction:column;align-items:center;gap:28px}
 h1{margin:0;font-family:"parabolica",sans-serif;font-weight:700;font-size:56px;line-height:1.15;text-align:center}
-.cta{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 34px;border:2px solid var(--ink);font-weight:700;font-size:16px;letter-spacing:.04em;text-decoration:none}
+.cta{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 38px;border:2px solid var(--ink);background:var(--yellow);border-radius:18px;font-weight:700;font-size:16px;letter-spacing:.04em;text-decoration:none;margin-top:8px;transition:transform .15s}
+@supports (corner-shape:squircle){.cta{corner-shape:squircle;border-radius:28px}}
+.cta:hover{color:var(--ink);transform:translateY(-1px)}
 
 /* Desktop: urządzenia */
 .stage-wrap{width:100%;overflow:hidden;display:flex;justify-content:center;margin-top:28px}
@@ -63,7 +65,8 @@ header{position:relative;z-index:20}
   .hero{padding:40px 20px 48px;gap:20px}
   h1{font-size:34px}
   h1 .br{display:block}
-  .cta{height:48px;padding:0 28px;font-size:15px}
+  .cta{height:50px;padding:0 30px;font-size:15px;border-radius:16px;margin-top:4px}
+  @supports (corner-shape:squircle){.cta{border-radius:26px}}
   .stage-wrap{margin-top:8px}
   .stage{width:350px;height:350px}
   .mac{left:20px;width:310px}
@@ -103,7 +106,6 @@ header{position:relative;z-index:20}
 
 <section class="hero">
   <h1>Jedna produkcja –<span class="br"></span> wiele możliwości.</h1>
-  <a class="cta" href="#">POROZMAWIAJMY</a>
 
   <div class="stage-wrap">
     <div class="stage">
@@ -120,6 +122,8 @@ header{position:relative;z-index:20}
       </div>
     </div>
   </div>
+
+  <a class="cta" href="#">POROZMAWIAJMY</a>
 </section>
 
 <script>
