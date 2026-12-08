@@ -8,7 +8,7 @@
 <!-- Parabolica z Adobe Fonts, web project "Hotshotz Parabolica" (nys2sdq) -->
 <link rel="stylesheet" href="https://use.typekit.net/nys2sdq.css">
 <style>
-:root{--lime:#E8FF47;--yellow:#E3FF04;--ink:#111}
+:root{--lime:#E8FF47;--yellow:#E3FF04;--ink:#111;--line:3px}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font-family:"parabolica-text",sans-serif}
 a{color:var(--ink)}a:hover{color:#444}
@@ -18,14 +18,15 @@ a{color:var(--ink)}a:hover{color:#444}
 header{background:var(--lime);height:114px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;gap:32px}
 header .logo img{height:56px;width:auto;display:block}
 nav{display:flex;align-items:center;gap:40px}
-nav a{font-weight:400;font-size:15px;letter-spacing:.02em;text-decoration:none}
+nav a{font-weight:700;font-size:13px;letter-spacing:.1em;text-decoration:none}
 nav .lang{margin-left:32px}
-.burger{width:60px;height:60px;border-radius:50%;border:2px solid var(--ink);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.burger{width:60px;height:60px;border-radius:50%;border:var(--line) solid var(--ink);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
 
 .hero{padding:56px 24px 72px;display:flex;flex-direction:column;align-items:center;gap:28px}
-h1{margin:0;font-family:"parabolica",sans-serif;font-weight:700;font-variant-caps:small-caps;font-size:56px;line-height:1.15;text-align:center}
-.cta{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 38px;border:2px solid var(--ink);background:var(--yellow);border-radius:18px;font-weight:700;font-size:16px;letter-spacing:.04em;text-decoration:none;margin-top:8px;transition:transform .15s}
-@supports (corner-shape:squircle){.cta{corner-shape:squircle;border-radius:28px}}
+h1{margin:0;font-family:"parabolica",sans-serif;font-weight:700;font-variant-caps:all-small-caps;font-size:60px;line-height:1.08;letter-spacing:.03em;text-align:center;text-wrap:balance}
+h1 span{white-space:nowrap}
+.cta{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 38px;border:var(--line) solid var(--ink);background:var(--yellow);border-radius:24px;font-weight:700;font-size:14px;letter-spacing:.1em;text-decoration:none;margin-top:8px;transition:transform .15s}
+@supports (corner-shape:squircle){.cta{corner-shape:squircle;border-radius:999px}}
 .cta:hover{color:var(--ink);transform:translateY(-1px)}
 
 /* Desktop: urządzenia */
@@ -44,9 +45,15 @@ h1{margin:0;font-family:"parabolica",sans-serif;font-weight:700;font-variant-cap
 
 /* Menu rozwijane z hamburgera */
 header{position:relative;z-index:20}
-.menu{position:absolute;left:0;right:0;top:100%;background:var(--lime);padding:8px 48px 32px;display:none;flex-direction:column;border-top:2px solid var(--ink);box-shadow:0 18px 30px rgba(0,0,0,.12)}
-.menu.open{display:flex}
-.menu a{font-weight:400;font-size:28px;line-height:1.1;letter-spacing:.01em;text-decoration:none;padding:16px 0;border-bottom:1px solid rgba(17,17,17,.2)}
+.menu{position:absolute;left:0;right:0;top:100%;background:var(--lime);padding:8px 48px 32px;display:flex;flex-direction:column;border-top:var(--line) solid var(--ink);box-shadow:0 18px 30px rgba(0,0,0,.12);z-index:-1;transform:translateY(-104%);opacity:0;visibility:hidden;transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .18s ease,visibility 0s linear .26s}
+.menu.open{transform:none;opacity:1;visibility:visible;transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .14s ease,visibility 0s}
+.menu a{opacity:0;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease}
+.menu.open a{opacity:1;transform:none}
+.menu.open a:nth-child(2){transition-delay:.04s}.menu.open a:nth-child(3){transition-delay:.08s}.menu.open a:nth-child(4){transition-delay:.12s}
+@media (prefers-reduced-motion:reduce){.menu,.menu a{transition:none!important}}
+header>.logo,header>nav{position:relative;z-index:1}
+header::before{content:"";position:absolute;inset:0;background:var(--lime);z-index:0}
+.menu a{font-weight:700;font-size:20px;line-height:1.1;letter-spacing:.1em;text-decoration:none;padding:18px 0;border-bottom:1px solid rgba(17,17,17,.2)}
 .menu a:last-child{border-bottom:0}
 .burger .x{display:none}
 .burger[aria-expanded="true"] .lines{display:none}
@@ -60,14 +67,16 @@ header{position:relative;z-index:20}
   nav .main{display:none}
   nav .lang{margin-left:0;font-size:14px;padding:12px 4px}
   .burger{width:46px;height:46px}
+  .burger svg.lines{width:20px;height:15px}
   .menu{padding:4px 20px 24px}
-  .menu a{font-size:24px;padding:14px 0}
-  .hero{padding:40px 20px 48px;gap:20px}
-  h1{font-size:34px}
+  .menu a{font-size:17px;padding:17px 0}
+  .hero{padding:36px 20px 44px;gap:26px}
+  h1{font-size:38px;line-height:1.04}
+  h1 span{display:block}
   h1 .br{display:block}
-  .cta{height:50px;padding:0 30px;font-size:15px;border-radius:16px;margin-top:4px}
-  @supports (corner-shape:squircle){.cta{border-radius:26px}}
-  .stage-wrap{margin-top:8px}
+  .cta{height:54px;padding:0 34px;font-size:14px;border-radius:22px;margin-top:2px}
+  @supports (corner-shape:squircle){.cta{border-radius:999px}}
+  .stage-wrap{margin-top:0}
   .stage{width:350px;height:350px}
   .mac{left:20px;width:310px}
   .mac .lid{border-radius:13px 13px 8px 8px;padding:9px 9px 13px;box-shadow:0 0 0 1.5px #2a2a2c inset,0 18px 36px rgba(0,0,0,.16)}
@@ -92,8 +101,8 @@ header{position:relative;z-index:20}
     <a class="main" href="#">KONTAKT</a>
     <a class="lang" href="#">EN</a>
     <button class="burger" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu">
-      <svg class="lines" width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 2h20M2 9h20M2 16h20" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg>
-      <svg class="x" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <svg class="lines" width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M2.5 2.5h19M2.5 9h19M2.5 15.5h19" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg class="x" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 3.5l13 13M16.5 3.5l-13 13" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>
     </button>
   </nav>
   <div class="menu" id="menu">
@@ -105,7 +114,7 @@ header{position:relative;z-index:20}
 </header>
 
 <section class="hero">
-  <h1>Jedna produkcja –<span class="br"></span> wiele możliwości.</h1>
+  <h1><span>Jedna produkcja.</span> <span>Wiele możliwości.</span> <span>Hotshotz.</span></h1>
 
   <div class="stage-wrap">
     <div class="stage">
@@ -131,18 +140,24 @@ header{position:relative;z-index:20}
   // Ten sam film na wszystkich urządzeniach, zsynchronizowany z MacBookiem
   const src = 'https://hotshotz.pl/wp-content/uploads/2024/08/1087_startowe-5.mp4';
   const vids = [...document.querySelectorAll('video')];
-  let ready = 0;
-  vids.forEach(v => {
-    v.muted = true;
-    v.addEventListener('canplay', () => {
-      if (++ready === vids.length) vids.forEach(x => { x.currentTime = 0; const p = x.play(); if (p && p.catch) p.catch(() => {}); });
-    }, { once: true });
-    v.src = src;
-  });
   const master = vids[0];
-  master.addEventListener('timeupdate', () => {
-    vids.slice(1).forEach(x => { if (Math.abs(x.currentTime - master.currentTime) > 0.12) x.currentTime = master.currentTime; });
+  const play = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  vids.forEach(v => {
+    v.muted = true; v.defaultMuted = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('autoplay', '');
+    v.src = src;
+    play(v);
   });
+  const sync = () => vids.slice(1).forEach(x => {
+    if (x.paused && !master.paused) play(x);
+    if (Math.abs(x.currentTime - master.currentTime) > 0.12) x.currentTime = master.currentTime;
+  });
+  master.addEventListener('timeupdate', sync);
+  master.addEventListener('playing', sync);
+  // Gdy przeglądarka wstrzyma autoplay (np. tryb oszczędzania energii), start przy pierwszym dotknięciu
+  const kick = () => { vids.forEach(play); };
+  ['touchstart', 'click', 'scroll'].forEach(e => window.addEventListener(e, kick, { once: true, passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) vids.forEach(play); });
 
   // Hamburger: otwiera/zamyka menu
   const b = document.querySelector('.burger'), m = document.getElementById('menu');
