@@ -28,15 +28,16 @@ h1{margin:0;font-family:"parabolica",sans-serif;font-weight:700;font-size:56px;l
 
 /* Desktop: urządzenia */
 .stage-wrap{width:100%;overflow:hidden;display:flex;justify-content:center;margin-top:28px}
-.stage{position:relative;width:1240px;height:560px;flex-shrink:0}
+.stage{position:relative;width:1240px;height:640px;flex-shrink:0}
 .mac{position:absolute;left:230px;top:0;width:780px}
 .mac .lid{background:#0e0e0f;border-radius:22px 22px 14px 14px;padding:20px 20px 26px;box-shadow:0 0 0 2px #2a2a2c inset,0 30px 60px rgba(0,0,0,.18)}
 .mac .screen{width:740px;height:462px;border-radius:6px}
-.mac .base{width:820px;margin-left:-20px;height:12px;border-radius:0 0 10px 10px;background:linear-gradient(#cfd0d4,#9c9ea3)}
-.phone{position:absolute;left:110px;top:142px;width:204px;height:416px;padding:9px;border-radius:40px;background:#0e0e0f;box-shadow:0 0 0 2px #2f2f31 inset,0 28px 50px rgba(0,0,0,.25)}
+.mac .base{display:none}
+.mac .deck{display:block;width:860px;height:118px;margin-left:-40px;filter:drop-shadow(0 22px 30px rgba(0,0,0,.18))}
+.phone{position:absolute;left:110px;top:200px;width:204px;height:416px;padding:9px;border-radius:40px;background:#0e0e0f;box-shadow:0 0 0 2px #2f2f31 inset,0 28px 50px rgba(0,0,0,.25)}
 .phone .screen{width:100%;height:100%;border-radius:31px}
 .phone .notch{position:absolute;top:10px;left:50%;margin-left:-36px;width:72px;height:22px;border-radius:12px;background:#000}
-.pad{position:absolute;left:800px;top:236px;width:430px;height:318px;padding:15px;border-radius:26px;background:#0e0e0f;box-shadow:0 0 0 2px #2f2f31 inset,0 28px 50px rgba(0,0,0,.22)}
+.pad{position:absolute;left:770px;top:196px;width:470px;height:348px;padding:15px;border-radius:26px;background:#0e0e0f;box-shadow:0 0 0 2px #2f2f31 inset,0 28px 50px rgba(0,0,0,.22)}
 .pad .screen{width:100%;height:100%;border-radius:12px}
 
 /* Menu rozwijane z hamburgera */
@@ -68,7 +69,8 @@ header{position:relative;z-index:20}
   .mac{left:20px;width:310px}
   .mac .lid{border-radius:13px 13px 8px 8px;padding:9px 9px 13px;box-shadow:0 0 0 1.5px #2a2a2c inset,0 18px 36px rgba(0,0,0,.16)}
   .mac .screen{width:292px;height:182px;border-radius:4px}
-  .mac .base{width:326px;margin-left:-8px;height:7px;border-radius:0 0 6px 6px}
+  .mac .deck{display:none}
+  .mac .base{display:block;background:linear-gradient(#cfd0d4,#9c9ea3);width:326px;margin-left:-8px;height:7px;border-radius:0 0 6px 6px}
   .phone{left:0;top:120px;width:110px;height:226px;padding:6px;border-radius:25px}
   .phone .screen{border-radius:19px}
   .phone .notch{top:7px;margin-left:-20px;width:40px;height:12px;border-radius:7px}
@@ -107,6 +109,7 @@ header{position:relative;z-index:20}
     <div class="stage">
       <div class="mac">
         <div class="lid"><div class="screen"><video class="scr" muted loop playsinline preload="auto" aria-label="Film Hotshotz na ekranie MacBooka"></video></div></div>
+        <svg class="deck" viewBox="0 0 860 118" aria-hidden="true"><defs><linearGradient id="al" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dadd"/><stop offset="1" stop-color="#b9bbc0"/></linearGradient><linearGradient id="fr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5a7ac"/><stop offset="1" stop-color="#8d8f94"/></linearGradient></defs><polygon points="30,0 830,0 860,110 0,110" fill="url(#al)"/><path d="M0 110 H860 L854 118 H6 Z" fill="url(#fr)"/><polygon points="30,0 830,0 828.5,5 31.5,5" fill="#7d7f84" opacity=".55"/><polygon points="97.7,9.0 140.2,9.0 137.5,24.0 94.6,24.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="143.4,9.0 186.0,9.0 183.7,24.0 140.7,24.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="189.2,9.0 231.7,9.0 229.8,24.0 186.9,24.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="234.9,9.0 277.5,9.0 276.0,24.0 233.1,24.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="280.7,9.0 323.2,9.0 322.2,24.0 279.3,24.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="326.4,9.0 368.9,9.0 368.4,24.0 325.4,24.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="372.1,9.0 414.7,9.0 414.5,24.0 371.6,24.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="417.9,9.0 460.4,9.0 460.7,24.0 417.8,24.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="463.6,9.0 506.1,9.0 506.9,24.0 463.9,24.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="509.4,9.0 551.9,9.0 553.0,24.0 510.1,24.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="555.1,9.0 597.6,9.0 599.2,24.0 556.3,24.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="600.8,9.0 643.4,9.0 645.4,24.0 602.5,24.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="646.6,9.0 689.1,9.0 691.6,24.0 648.6,24.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="692.3,9.0 762.3,9.0 765.4,24.0 694.8,24.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="93.9,27.0 136.9,27.0 134.0,43.0 90.6,43.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="140.2,27.0 183.2,27.0 180.7,43.0 137.3,43.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="186.4,27.0 229.5,27.0 227.4,43.0 184.0,43.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="232.7,27.0 275.7,27.0 274.2,43.0 230.7,43.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="279.0,27.0 322.0,27.0 320.9,43.0 277.5,43.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="325.2,27.0 368.2,27.0 367.6,43.0 324.2,43.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="371.5,27.0 414.5,27.0 414.3,43.0 370.9,43.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="417.7,27.0 460.8,27.0 461.1,43.0 417.6,43.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="464.0,27.0 507.0,27.0 507.8,43.0 464.3,43.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="510.3,27.0 553.3,27.0 554.5,43.0 511.1,43.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="556.5,27.0 599.5,27.0 601.2,43.0 557.8,43.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="602.8,27.0 645.8,27.0 648.0,43.0 604.5,43.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="649.0,27.0 692.1,27.0 694.7,43.0 651.2,43.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="695.3,27.0 766.1,27.0 769.4,43.0 698.0,43.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="89.9,46.0 150.6,46.0 147.6,63.0 86.4,63.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="153.9,46.0 199.7,46.0 197.3,63.0 151.0,63.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="203.0,46.0 248.9,46.0 247.0,63.0 200.6,63.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="252.2,46.0 298.1,46.0 296.7,63.0 250.3,63.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="301.4,46.0 347.2,46.0 346.4,63.0 300.0,63.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="350.5,46.0 396.4,46.0 396.0,63.0 349.7,63.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="399.7,46.0 445.6,46.0 445.7,63.0 399.4,63.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="448.9,46.0 494.7,46.0 495.4,63.0 449.1,63.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="498.0,46.0 543.9,46.0 545.1,63.0 498.7,63.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="547.2,46.0 593.1,46.0 594.8,63.0 548.4,63.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="596.4,46.0 642.2,46.0 644.5,63.0 598.1,63.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="645.5,46.0 691.4,46.0 694.1,63.0 647.8,63.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="694.7,46.0 770.1,46.0 773.6,63.0 697.5,63.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="85.7,66.0 152.1,66.0 149.1,84.0 82.0,84.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="155.5,66.0 205.8,66.0 203.3,84.0 152.4,84.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="209.1,66.0 259.4,66.0 257.5,84.0 206.7,84.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="262.7,66.0 313.0,66.0 311.7,84.0 260.9,84.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="316.4,66.0 366.7,66.0 366.0,84.0 315.1,84.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="370.0,66.0 420.3,66.0 420.2,84.0 369.3,84.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="423.6,66.0 473.9,66.0 474.4,84.0 423.6,84.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="477.3,66.0 527.6,66.0 528.6,84.0 477.8,84.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="530.9,66.0 581.2,66.0 582.8,84.0 532.0,84.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="584.5,66.0 634.8,66.0 637.1,84.0 586.2,84.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="638.2,66.0 688.4,66.0 691.3,84.0 640.4,84.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="691.8,66.0 774.3,66.0 778.0,84.0 694.7,84.0" fill="#1d1e21" stroke="#2c2d31" stroke-width=".6"/><polygon points="286.4,88.0 573.6,88.0 575.0,104.0 285.0,104.0" fill="#1d1e21"/><polygon points="79.4,88.0 277.9,88.0 276.5,104.0 76.1,104.0" fill="#1d1e21"/><polygon points="582.1,88.0 780.6,88.0 783.9,104.0 583.5,104.0" fill="#1d1e21"/></svg>
         <div class="base"></div>
       </div>
       <div class="phone">
@@ -121,16 +124,20 @@ header{position:relative;z-index:20}
 
 <script>
 {
-  // Jeden 11-sekundowy film, każde urządzenie startuje w innym miejscu (MacBook, iPhone, iPad)
+  // Ten sam film na wszystkich urządzeniach, zsynchronizowany z MacBookiem
   const src = 'https://hotshotz.pl/wp-content/uploads/2024/08/1087_startowe-5.mp4';
-  const offsets = [0, 3.6, 7.2];
-  document.querySelectorAll('video').forEach((v, i) => {
+  const vids = [...document.querySelectorAll('video')];
+  let ready = 0;
+  vids.forEach(v => {
     v.muted = true;
-    v.addEventListener('loadedmetadata', () => {
-      try { v.currentTime = offsets[i] % (v.duration || 11); } catch (e) {}
-      const p = v.play(); if (p && p.catch) p.catch(() => {});
+    v.addEventListener('canplay', () => {
+      if (++ready === vids.length) vids.forEach(x => { x.currentTime = 0; const p = x.play(); if (p && p.catch) p.catch(() => {}); });
     }, { once: true });
     v.src = src;
+  });
+  const master = vids[0];
+  master.addEventListener('timeupdate', () => {
+    vids.slice(1).forEach(x => { if (Math.abs(x.currentTime - master.currentTime) > 0.12) x.currentTime = master.currentTime; });
   });
 
   // Hamburger: otwiera/zamyka menu
