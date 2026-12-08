@@ -39,6 +39,16 @@ h1{margin:0;font-family:"parabolica",sans-serif;font-weight:700;font-size:56px;l
 .pad{position:absolute;left:800px;top:236px;width:430px;height:318px;padding:15px;border-radius:26px;background:#0e0e0f;box-shadow:0 0 0 2px #2f2f31 inset,0 28px 50px rgba(0,0,0,.22)}
 .pad .screen{width:100%;height:100%;border-radius:12px}
 
+/* Menu rozwijane z hamburgera */
+header{position:relative;z-index:20}
+.menu{position:absolute;left:0;right:0;top:100%;background:var(--lime);padding:8px 48px 32px;display:none;flex-direction:column;border-top:2px solid var(--ink);box-shadow:0 18px 30px rgba(0,0,0,.12)}
+.menu.open{display:flex}
+.menu a{font-weight:800;font-size:28px;line-height:1.1;letter-spacing:.01em;text-decoration:none;padding:16px 0;border-bottom:1px solid rgba(17,17,17,.2)}
+.menu a:last-child{border-bottom:0}
+.burger .x{display:none}
+.burger[aria-expanded="true"] .lines{display:none}
+.burger[aria-expanded="true"] .x{display:block}
+
 /* Mobile */
 @media (max-width:760px){
   header{height:72px;padding:0 20px}
@@ -47,6 +57,8 @@ h1{margin:0;font-family:"parabolica",sans-serif;font-weight:700;font-size:56px;l
   nav .main{display:none}
   nav .lang{margin-left:0;font-size:14px;padding:12px 4px}
   .burger{width:46px;height:46px}
+  .menu{padding:4px 20px 24px}
+  .menu a{font-size:24px;padding:14px 0}
   .hero{padding:40px 20px 48px;gap:20px}
   h1{font-size:34px}
   h1 .br{display:block}
@@ -74,10 +86,17 @@ h1{margin:0;font-family:"parabolica",sans-serif;font-weight:700;font-size:56px;l
     <a class="main" href="#">KLIENCI O NAS</a>
     <a class="main" href="#">KONTAKT</a>
     <a class="lang" href="#">EN</a>
-    <button class="burger" type="button" aria-label="Otwórz menu">
-      <svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 2h20M2 9h20M2 16h20" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <button class="burger" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu">
+      <svg class="lines" width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 2h20M2 9h20M2 16h20" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <svg class="x" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg>
     </button>
   </nav>
+  <div class="menu" id="menu">
+    <a href="#">OFERTA</a>
+    <a href="#">REALIZACJE</a>
+    <a href="#">KLIENCI O NAS</a>
+    <a href="#">KONTAKT</a>
+  </div>
 </header>
 
 <section class="hero">
@@ -113,6 +132,13 @@ h1{margin:0;font-family:"parabolica",sans-serif;font-weight:700;font-size:56px;l
     }, { once: true });
     v.src = src;
   });
+
+  // Hamburger: otwiera/zamyka menu
+  const b = document.querySelector('.burger'), m = document.getElementById('menu');
+  const setMenu = open => { m.classList.toggle('open', open); b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu'); };
+  b.addEventListener('click', () => setMenu(!m.classList.contains('open')));
+  m.addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 }
 </script>
 </body>
